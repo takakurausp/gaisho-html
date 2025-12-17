@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI論文解説プロンプト集</title>
+<style>
+  /* --- 基本スタイル --- */
+  body {
+    font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #f9f9f9;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+  }
+
+  h2 {
+    font-size: 1.2rem;
+    margin-top: 40px;
+    margin-bottom: 15px;
+    color: #444;
+    border-left: 5px solid #666;
+    padding-left: 10px;
+  }
+
+  p {
+    margin-bottom: 15px;
+  }
+
+  /* --- コードブロック（プロンプト表示部）のスタイル --- */
+  .prompt-container {
+    background-color: #1e1e1e; /* ダークモード背景 */
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  }
+
+  .prompt-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 16px;
+    background-color: #333;
+    color: #e0e0e0;
+    font-size: 0.85rem;
+    border-bottom: 1px solid #444;
+  }
+
+  .language-label {
+    font-weight: bold;
+    color: #aaa;
+  }
+
+  .copy-btn {
+    background: transparent;
+    border: 1px solid transparent;
+    color: #ccc;
+    cursor: pointer;
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+  }
+
+  .copy-btn:hover {
+    background-color: rgba(255,255,255,0.1);
+    color: #fff;
+  }
+
+  /* コピー成功時のスタイル */
+  .copy-btn.copied {
+    color: #4caf50;
+    border-color: #4caf50;
+  }
+
+  pre {
+    margin: 0;
+    padding: 16px;
+    overflow-x: auto;
+    background-color: #1e1e1e;
+  }
+
+  code {
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    color: #d4d4d4;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    white-space: pre-wrap; /* 長い行を折り返す */
+  }
+</style>
+</head>
+<body>
+
+  <h1>完成版：すぐに使える統合プロンプト例</h1>
+  <!-- <p>上記を統合した、実用的なプロンプトのテンプレートです。</p> -->
+
+  <h2>A. 概要と背景知識重視（初見の論文用）</h2>
+  <div class="prompt-container">
+    <div class="prompt-header">
+      <span class="language-label">Prompt</span>
+      <button class="copy-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+        <span>Copy</span>
+      </button>
+    </div>
+    <pre><code>添付の論文を読み込み、次のフォーマットで解説してください。
+
+# 出力ルール
+1. 言語: 日本語（生物名・学名・人名は英語のまま）。
+2. 見出し: IMRADは英語のまま。下位見出しは「英語 (日本語訳)」併記。
+3. 補足: 専門用語や重要な引用文献には、論文外の知識を用いた【AIによる補足解説】を必ず追加すること。
+4. 形式: 構造化された箇条書き（ネストされたリスト）で出力すること。
+
+# 実行指令
+1. Title & Abstract: 論文の主張と主要な結果を要約し、ジャーナルのIF値とその分野での立ち位置を教えてください。
+2. Background Check: 引用されている文献のうち、特に重要な「マイルストーン的研究」を3つ選び、その重要性を【AIによる補足解説】として詳しく説明してください。
+3. Introduction: 本研究が解決しようとしている「リサーチ・ギャップ」を明確にしてください。</code></pre>
+  </div>
+
+  <h2>B. 手法と結果の精読重視（詳細理解用）</h2>
+  <div class="prompt-container">
+    <div class="prompt-header">
+      <span class="language-label">Prompt</span>
+      <button class="copy-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+        <span>Copy</span>
+      </button>
+    </div>
+    <pre><code>添付の論文の手法と結果を詳細に分析してください。
+
+# 出力ルール
+1. 言語: 日本語（生物名・学名・人名は英語のまま）。
+2. 見出し: IMRADは英語のまま。下位見出しは「英語 (日本語訳)」併記。
+3. 補足: 難解な手法や統計については、原理を含めた【AIによる補足解説】を追加すること。
+4. 形式: 構造化された箇条書き（ネストされたリスト）で出力すること。
+
+# 実行指令
+1. Methods: 主要な実験手法と統計解析法について、その原理と妥当性を【AIによる補足解説】を交えて説明してください。
+2. Results: 各Figure/Tableについて、キャプションとデータの傾向を読み解き、著者の主張を裏付ける数値データを抽出してください。
+3. Discussion: 著者が述べる研究の価値と、自ら認めている限界（Limitation）を箇条書きで抽出してください。</code></pre>
+  </div>
+
+  <h2>C. 完全解析：フルスペック詳細解説（Deep Reading用）</h2>
+  <div class="prompt-container">
+    <div class="prompt-header">
+      <span class="language-label">Prompt</span>
+      <button class="copy-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+        <span>Copy</span>
+      </button>
+    </div>
+    <pre><code>添付の論文を、研究者レベルの批判的視点で包括的に解説してください。
+
+# 出力ルール
+1. 言語: 日本語（生物名・学名・人名は英語のまま）。
+2. 見出し: IMRADは英語のまま。下位見出しは「英語 (日本語訳)」併記。
+3. 補足: 専門用語、統計手法、マイルストーン文献には、論文外の知識を用いた【AIによる補足解説】を詳述すること。
+4. 形式: 構造化された箇条書き（ネストされたリスト）で出力すること。
+
+# 実行指令
+1. Bibliometrics: ジャーナルのIF値、著者の権威性、タイトルの適切性を評価してください。
+2. Abstract & Introduction: 研究の目的、リサーチ・ギャップ、および主要な仮説を明確にしてください。
+3. Background: 引用文献から、この研究の基盤となる重要な「マイルストーン的研究」を3つ挙げ、その貢献を【AIによる補足解説】してください。
+4. Methods: 実験デザインと統計手法の妥当性を評価し、難解な原理について【AIによる補足解説】を加えてください。
+5. Results (Figures & Tables): 全ての図表について、その意味と著者の主張を支持する具体的な数値データを抽出してください。
+6. Discussion: 本研究の新規性（価値）と、著者が認める限界（Limitation）、および今後の課題を抽出してください。
+7. Ethics & COI: 倫理的配慮の記述と、利益相反の有無を確認してください。</code></pre>
+  </div>
+
+<script>
+  // コピー機能の実装
+  document.querySelectorAll('.copy-btn').forEach(button => {
+    button.addEventListener('click', () => {
+      // ボタンの親の次にあるpreタグ内のcode要素を取得
+      const codeBlock = button.closest('.prompt-header').nextElementSibling.querySelector('code');
+      const textToCopy = codeBlock.innerText;
+
+      navigator.clipboard.writeText(textToCopy).then(() => {
+        // 元のHTMLを保存
+        const originalHtml = button.innerHTML;
+        
+        // コピー成功時の表示に変更
+        button.classList.add('copied');
+        button.innerHTML = `
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span>Copied!</span>
+        `;
+
+        // 2秒後に元に戻す
+        setTimeout(() => {
+          button.classList.remove('copied');
+          button.innerHTML = originalHtml;
+        }, 2000);
+      }).catch(err => {
+        console.error('Copy failed', err);
+        alert('コピーに失敗しました');
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
